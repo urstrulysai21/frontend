@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lunor App Studio — AI-Powered Learning for Mobile Engineers</title>
+  <meta name="description" content="Transform app ideas into production architecture: Prompt → Understand → Plan → Build → Explain → Learn." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="dark-theme">
+  <!-- Top Global Navigation Bar -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="brand-badge">
+        <div class="brand-logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="14" height="20" x="5" y="2" rx="3" ry="3"/>
+            <path d="M12 18h.01"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">LUNOR <span class="brand-highlight">APP STUDIO</span></span>
+          <span class="brand-sub">AI Mobile Engineering Platform</span>
+        </div>
+      </div>
+      <div class="paradigm-pill">
+        <span class="dot-live"></span>
+        <span>Cognitive 6-Stage Paradigm</span>
+      </div>
+    </div>
+
+    <!-- Stepper Navigation -->
+    <nav class="stepper-nav" id="stepperNav">
+      <button class="step-btn active" data-step="prompt" title="Step 1: Ideation & Setup">
+        <span class="step-num">1</span>
+        <span class="step-title">Prompt</span>
+      </button>
+      <div class="step-divider"></div>
+      <button class="step-btn" data-step="understand" title="Step 2: PRD & Analysis">
+        <span class="step-num">2</span>
+        <span class="step-title">Understand</span>
+      </button>
+      <div class="step-divider"></div>
+      <button class="step-btn" data-step="plan" title="Step 3: Architecture & Schemas">
+        <span class="step-num">3</span>
+        <span class="step-title">Plan</span>
+      </button>
+      <div class="step-divider"></div>
+      <button class="step-btn" data-step="build" title="Step 4: Multi-File Code">
+        <span class="step-num">4</span>
+        <span class="step-title">Build</span>
+      </button>
+      <div class="step-divider"></div>
+      <button class="step-btn" data-step="explain" title="Step 5: Engineering Breakdown">
+        <span class="step-num">5</span>
+        <span class="step-title">Explain</span>
+      </button>
+      <div class="step-divider"></div>
+      <button class="step-btn" data-step="learn" title="Step 6: Quiz & Mastery">
+        <span class="step-num">6</span>
+        <span class="step-title">Learn</span>
+      </button>
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="header-right">
+      <button id="btnExportZip" class="btn btn-secondary btn-sm" title="Export complete project as ZIP archive">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" x2="12" y1="15" y2="3"/>
+        </svg>
+        <span>Export ZIP</span>
+      </button>
+      <div class="user-chip">
+        <div class="user-avatar">LE</div>
+        <span class="user-role">Lunor Engineer</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Split Layout -->
+  <main class="studio-layout">
+    <!-- Left / Center: Cognitive Stage Workspaces -->
+    <section class="stage-container" id="stageContainer">
+
+      <!-- ========================================================================= -->
+      <!-- STAGE 1: PROMPT                                                           -->
+      <!-- ========================================================================= -->
+      <article class="stage-view active" id="viewPrompt">
+        <div class="stage-hero">
+          <div class="hero-badge">STAGE 1 • PROMPT TO COGNITION</div>
+          <h1 class="hero-heading">What mobile application will you engineer today?</h1>
+          <p class="hero-desc">
+            Lunor goes beyond shallow <em>"Prompt → Generate App"</em> black boxes. We guide you through the complete engineering spectrum: 
+            <strong>Understand → Plan → Build → Explain → Learn</strong>.
+          </p>
+        </div>
+
+        <div class="prompt-card glass-panel">
+          <div class="card-header-clean">
+            <span class="label-heading">YOUR APP SPECIFICATION OR IDEA</span>
+            <div class="framework-select-wrapper">
+              <label for="frameworkSelect">Framework:</label>
+              <select id="frameworkSelect" class="clean-select">
+                <option value="React Native (Expo)" selected>React Native (Expo SDK 51)</option>
+                <option value="Flutter (Dart)">Flutter (Dart 3.x)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="textarea-container">
+            <textarea id="promptInput" rows="4" placeholder="Describe your mobile app idea in detail (e.g., 'A workout logger with high-precision rest interval timer, haptic vibrations, and local streak tracking without requiring internet...')" autofocus></textarea>
+          </div>
+
+          <div class="prompt-actions-bar">
+            <div class="preset-triggers">
+              <span class="preset-label">Explore Presets:</span>
+              <button class="preset-btn active" data-preset="fitpulse">🏋️ FitPulse Pro</button>
+              <button class="preset-btn" data-preset="zenfocus">✨ ZenFocus Pomodoro</button>
+              <button class="preset-btn" data-preset="pocketledger">💼 PocketLedger</button>
+            </div>
+
+            <button id="btnGeneratePipeline" class="btn btn-primary btn-glow">
+              <span class="btn-text">Execute 6-Stage Cognitive Engine</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Paradigm Overview Cards -->
+        <div class="features-grid">
+          <div class="feature-box">
+            <div class="feature-icon icon-indigo">💡</div>
+            <h3>1. Understand</h3>
+            <p>Dissects personas, functional scope, offline constraints, and native hardware requirements into an actionable PRD.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon icon-purple">📐</div>
+            <h3>2. Plan</h3>
+            <p>Architects system data flow, screen navigation hierarchies, SQLite/AsyncStorage schemas, and implementation roadmaps.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon icon-emerald">⚡</div>
+            <h3>3. Build</h3>
+            <p>Synthesizes full multi-file production code validated through AST syntax parsers with a live interactive simulator.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon icon-amber">🔍</div>
+            <h3>4. Explain</h3>
+            <p>Provides deep line-by-line breakdowns of hooks, native lifecycle bridges, and mobile performance gotchas.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon icon-rose">🎓</div>
+            <h3>5. Learn</h3>
+            <p>Validates engineering comprehension with interactive scenario quizzes and a live interactive coding challenge.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ========================================================================= -->
+      <!-- STAGE 2: UNDERSTAND (PRD, Personas, Native Matrix)                        -->
+      <!-- ========================================================================= -->
+      <article class="stage-view" id="viewUnderstand">
+        <div class="view-header">
+          <div>
+            <div class="hero-badge badge-indigo">STAGE 2 • COGNITIVE DISCOVERY & PRD</div>
+            <h2 class="view-title" id="understandTitle">App Requirements & Problem Modeling</h2>
+            <p class="view-subtitle" id="understandSubtitle">Strategic analysis of user needs, native hardware requirements, and core constraints.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm next-step-btn" data-next="plan">
+            Next: Architecture Plan →
+          </button>
+        </div>
+
+        <!-- Executive Summary Banner -->
+        <div class="callout-card glass-panel" id="understandSummaryCard">
+          <div class="callout-icon">📋</div>
+          <div>
+            <h4>Executive Summary & Value Proposition</h4>
+            <p id="understandSummaryText">Loading analysis...</p>
+          </div>
+        </div>
+
+        <!-- Personas & User Journey -->
+        <div class="two-col-grid">
+          <div class="content-card glass-panel">
+            <h3 class="card-section-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Target User Personas
+            </h3>
+            <div id="personasContainer" class="personas-list"></div>
+          </div>
+
+          <div class="content-card glass-panel">
+            <h3 class="card-section-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Primary User Journey Flow
+            </h3>
+            <ol id="userJourneyList" class="journey-steps"></ol>
+          </div>
+        </div>
+
+        <!-- Requirements Breakdown -->
+        <div class="two-col-grid">
+          <div class="content-card glass-panel">
+            <h3 class="card-section-title">Functional Scope</h3>
+            <ul id="functionalReqsList" class="check-list"></ul>
+          </div>
+          <div class="content-card glass-panel">
+            <h3 class="card-section-title">Non-Functional & Mobile Constraints</h3>
+            <ul id="nonFunctionalReqsList" class="bullet-list"></ul>
+          </div>
+        </div>
+
+        <!-- Native Capabilities Matrix -->
+        <div class="content-card glass-panel">
+          <h3 class="card-section-title">Native Hardware & Sensor Matrix</h3>
+          <div id="nativeMatrixContainer" class="native-chips-grid"></div>
+        </div>
+
+        <!-- Architectural Decisions -->
+        <div class="content-card glass-panel">
+          <h3 class="card-section-title">Key Architectural Decision Points</h3>
+          <div id="archDecisionsContainer" class="decisions-list"></div>
+        </div>
+      </article>
+
+      <!-- ========================================================================= -->
+      <!-- STAGE 3: PLAN (System Architecture, Schemas, Roadmap)                     -->
+      <!-- ========================================================================= -->
+      <article class="stage-view" id="viewPlan">
+        <div class="view-header">
+          <div>
+            <div class="hero-badge badge-purple">STAGE 3 • TECHNICAL BLUEPRINT</div>
+            <h2 class="view-title">System Architecture & Technical Roadmap</h2>
+            <p class="view-subtitle">Component hierarchy, navigation topology, data schemas, and implementation milestones.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm next-step-btn" data-next="build">
+            Next: Multi-File Code →
+          </button>
+        </div>
+
+        <!-- Architecture Flow -->
+        <div class="content-card glass-panel">
+          <h3 class="card-section-title">System Architecture Flow</h3>
+          <div class="arch-flow-diagram" id="archFlowDiagram">
+            <div class="flow-node">
+              <span class="node-tag">PRESENTATION</span>
+              <strong>UI Components & Screens</strong>
+              <small>SafeAreaView • FlatList • GestureHandlers</small>
+            </div>
+            <div class="flow-arrow">⇄</div>
+            <div class="flow-node highlight">
+              <span class="node-tag">STATE ENGINE</span>
+              <strong>useReducer + Context</strong>
+              <small>Immutable Dispatch • Target Epochs</small>
+            </div>
+            <div class="flow-arrow">⇄</div>
+            <div class="flow-node">
+              <span class="node-tag">PERSISTENCE</span>
+              <strong>AsyncStorage / SQLite</strong>
+              <small>Offline First • Indexed Queries</small>
+            </div>
+            <div class="flow-arrow">⇄</div>
+            <div class="flow-node">
+              <span class="node-tag">NATIVE BRIDGE</span>
+              <strong>Haptics & Sensors</strong>
+              <small>Taptic Engine • Audio • Notifications</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation & Data Schemas -->
+        <div class="two-col-grid">
+          <div class="content-card glass-panel">
+            <h3 class="card-section-title">Navigation Topology</h3>
+            <div id="navHierarchyContainer" class="nav-hierarchy-view"></div>
+          </div>
+
+          <div class="content-card glass-panel">
+            <h3 class="card-section-title">Data Models & Schemas</h3>
+            <pre class="code-block-preview"><code id="dataSchemaCode"></code></pre>
+          </div>
+        </div>
+
+        <!-- Folder Structure & Implementation Roadmap -->
+        <div class="two-col-grid">
+          <div class="content-card glass-panel">
+            <h3 class="card-section-title">Project Folder Topology</h3>
+            <pre class="folder-tree-view"><code id="folderStructureCode"></code></pre>
+          </div>
+
+          <div class="content-card glass-panel">
+            <h3 class="card-section-title">Implementation Milestone Roadmap</h3>
+            <div id="roadmapPhasesContainer" class="phases-timeline"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ========================================================================= -->
+      <!-- STAGE 4: BUILD (Multi-File Code, AST Validation, Simulator)               -->
+      <!-- ========================================================================= -->
+      <article class="stage-view" id="viewBuild">
+        <div class="view-header">
+          <div>
+            <div class="hero-badge badge-emerald">STAGE 4 • CODE SYNTHESIS & RUNTIME</div>
+            <h2 class="view-title">Multi-File Project Workspace</h2>
+            <p class="view-subtitle">Full production-ready React Native codebase with AST validation and live device simulation.</p>
+          </div>
+          <div class="header-action-group">
+            <button id="btnCopyActiveCode" class="btn btn-secondary btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>Copy Code</span>
+            </button>
+            <button class="btn btn-secondary btn-sm next-step-btn" data-next="explain">
+              Next: Code Explanation →
+            </button>
+          </div>
+        </div>
+
+        <!-- Code Editor Panel -->
+        <div class="code-editor-card glass-panel">
+          <div class="editor-header">
+            <!-- File Tabs -->
+            <div class="file-tabs-scroll" id="fileTabsContainer">
+              <!-- Dynamically populated with App.js, screens, etc. -->
+            </div>
+            <!-- AST Status Badge -->
+            <div class="ast-badge" id="astStatusBadge">
+              <span class="status-dot green"></span>
+              <span id="astStatusText">AST Verified: Syntax Valid</span>
+            </div>
+          </div>
+
+          <!-- Code View Area -->
+          <div class="editor-body">
+            <pre class="code-viewer-content"><code id="activeCodeDisplay">// Code loading...</code></pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- ========================================================================= -->
+      <!-- STAGE 5: EXPLAIN (Line-by-Line Breakdown, Mobile Gotchas)                 -->
+      <!-- ========================================================================= -->
+      <article class="stage-view" id="viewExplain">
+        <div class="view-header">
+          <div>
+            <div class="hero-badge badge-amber">STAGE 5 • ARCHITECTURAL REASONING</div>
+            <h2 class="view-title">Deep-Dive Engineering Walkthrough</h2>
+            <p class="view-subtitle">Understand the nuances behind mobile state persistence, lifecycle synchronization, and rendering optimizations.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm next-step-btn" data-next="learn">
+            Next: Interactive Mastery →
+          </button>
+        </div>
+
+        <!-- In-Depth Hook Explanations -->
+        <div class="content-card glass-panel">
+          <h3 class="card-section-title">Critical Implementation Deep Dives</h3>
+          <div id="explainBreakdownsContainer" class="breakdowns-accordion"></div>
+        </div>
+
+        <!-- Mobile Pitfalls & Anti-Patterns -->
+        <div class="content-card glass-panel">
+          <h3 class="card-section-title">Mobile Engineering Pitfalls Avoided</h3>
+          <div id="mobilePitfallsContainer" class="pitfalls-grid"></div>
+        </div>
+
+        <!-- Performance & Battery Audit -->
+        <div class="content-card glass-panel">
+          <h3 class="card-section-title">Performance & Resource Utilization Scorecard</h3>
+          <div class="audit-grid" id="auditGrid">
+            <div class="audit-card">
+              <span class="audit-label">TARGET FRAME RATE</span>
+              <span class="audit-value highlight-green" id="auditFps">60 FPS</span>
+              <small>Zero JS-thread animation blocking</small>
+            </div>
+            <div class="audit-card">
+              <span class="audit-label">BUNDLE OVERHEAD</span>
+              <span class="audit-value" id="auditBundle">~1.8 MB</span>
+              <small>Tree-shaken Expo lightweight core</small>
+            </div>
+            <div class="audit-card">
+              <span class="audit-label">BATTERY DRAIN</span>
+              <span class="audit-value highlight-green" id="auditBattery">&lt; 1.5%</span>
+              <small>Decoupled background interval loops</small>
+            </div>
+            <div class="audit-card">
+              <span class="audit-label">MEMORY FOOTPRINT</span>
+              <span class="audit-value" id="auditMemory">~38 MB</span>
+              <small>Efficient garbage collection lifecycle</small>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ========================================================================= -->
+      <!-- STAGE 6: LEARN (Interactive Quiz, Concept Cards, Code Challenge)          -->
+      <!-- ========================================================================= -->
+      <article class="stage-view" id="viewLearn">
+        <div class="view-header">
+          <div>
+            <div class="hero-badge badge-rose">STAGE 6 • KNOWLEDGE MASTERY & QUIZ</div>
+            <h2 class="view-title">Active Learning & Verification</h2>
+            <p class="view-subtitle">Consolidate mobile engineering concepts through interactive scenario questions and hands-on code challenges.</p>
+          </div>
+          <div class="score-pill" id="scorePill">
+            <span>Score:</span>
+            <strong id="userScoreValue">0</strong>
+            <span>/ 100 XP</span>
+          </div>
+        </div>
+
+        <!-- Engineering Principles -->
+        <div class="content-card glass-panel">
+          <h3 class="card-section-title">Core Mobile Engineering Principles</h3>
+          <div id="principlesContainer" class="principles-grid"></div>
+        </div>
+
+        <!-- Interactive Scenario Quiz -->
+        <div class="content-card glass-panel">
+          <h3 class="card-section-title">Knowledge Check: Code Scenario Questions</h3>
+          <div id="quizContainer" class="quiz-accordion"></div>
+        </div>
+
+        <!-- Hands-On Interactive Code Challenge -->
+        <div class="content-card glass-panel">
+          <div class="challenge-header">
+            <div>
+              <h3 class="card-section-title" id="challengeTitle">Interactive Bug Hunt & Feature Challenge</h3>
+              <p class="challenge-instruction" id="challengeInstructions">Loading challenge details...</p>
+            </div>
+            <span class="challenge-badge">50 XP</span>
+          </div>
+
+          <div class="challenge-editor-wrapper">
+            <textarea id="challengeCodeInput" rows="6" spellcheck="false" class="challenge-code-box"></textarea>
+          </div>
+
+          <div class="challenge-action-row">
+            <button id="btnRunChallenge" class="btn btn-primary btn-sm">
+              <span>Run Code & Verify Solution</span>
+            </button>
+            <div id="challengeFeedback" class="challenge-feedback"></div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- RIGHT PANEL: LIVE INTERACTIVE MOBILE DEVICE SIMULATOR                     -->
+    <!-- ========================================================================= -->
+    <aside class="simulator-panel">
+      <div class="simulator-controls">
+        <div class="sim-badge">
+          <span class="dot-live"></span>
+          <span>iPhone 16 Pro Live Simulator</span>
+        </div>
+        <button id="btnReloadSim" class="btn-icon" title="Reload simulator state">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+        </button>
+      </div>
+
+      <!-- iPhone Frame Container -->
+      <div class="iphone-frame">
+        <!-- Dynamic Island -->
+        <div class="dynamic-island">
+          <div class="camera-lens"></div>
+        </div>
+
+        <!-- Mobile Screen Canvas -->
+        <div class="mobile-screen" id="mobileScreen">
+          <!-- Status Bar -->
+          <div class="mobile-statusbar">
+            <span class="time-label" id="simTime">9:41</span>
+            <div class="status-icons">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L12 22l7.03-4.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect width="18" height="10" x="2" y="7" rx="2"/><path d="M22 11v2"/></svg>
+            </div>
+          </div>
+
+          <!-- Dynamic Simulated App Content -->
+          <div class="sim-app-viewport" id="simAppViewport">
+            <!-- Rendered interactively by app.js -->
+          </div>
+
+          <!-- Home Indicator Bar -->
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+
+      <!-- Simulator Interactive Footnote -->
+      <div class="simulator-meta">
+        <span class="device-pill">Native Driver • 60 FPS</span>
+        <span class="device-pill">Touch Simulated</span>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
